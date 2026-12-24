@@ -28,3 +28,7 @@ Every push to `main` is built and deployed to GitHub Pages by `.github/workflows
 Pages must use "GitHub Actions" as its source (Settings > Pages).
 
 The build reads the address from the Pages settings, so the links work on `ribeirolabs.github.io/games` and on a custom domain. After changing the domain there, run the workflow again.
+
+## Home page covers
+
+The tilted screens on the home page are `src/assets/jogos/<slug>/capa.webp`. `art/capas.mjs` draws them from each game's screenshot and the loose pieces in `art/pecas/`, which come from the games. After changing a screenshot, run `node art/capas.mjs <slug>`.
