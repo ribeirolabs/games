@@ -1,0 +1,28 @@
+---
+import Logo from '../assets/logo.svg';
+---
+
+{/* The site's logo and name. The parent sets the size of the text. */}
+<span><Logo width={36} height={36} aria-hidden="true" />ribeirolabs.games</span>
+
+<style>
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  svg {
+    flex: none;
+  }
+  /* Leaves room for "Todos os jogos" on the same line. */
+  @media (max-width: 480px) {
+    span {
+      gap: 8px;
+      font-size: 17px;
+    }
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+</style>

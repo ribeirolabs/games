@@ -1,5 +1,6 @@
 ---
 import preview from '../assets/preview.png';
+import Brand from '../components/Brand.astro';
 import GameRow from '../components/GameRow.astro';
 import { games } from '../data/games';
 import Page from '../layouts/Page.astro';
@@ -11,7 +12,7 @@ import Page from '../layouts/Page.astro';
   preview={preview}
   previewAlt="Os jogos da ribeirolabs.games"
 >
-  <header><h1>ribeirolabs.games</h1></header>
+  <header><h1><Brand /></h1></header>
   <main>
     {games.map((game, i) => <GameRow game={game} first={i === 0} />)}
   </main>

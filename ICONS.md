@@ -15,3 +15,11 @@ The icons are drawn in `src/components/Icon.astro`.
 - A two-person `multiplayer` icon was tried and dropped, because it also covered games played together on one screen.
 - `details` (solid disc with an i cut out, disc radius 10) opens a game's detail page. With the label "Detalhes" on desktop, alone on phones and narrow windows. It is the one exception to "no text", because the i is the sign people already know for details.
 - `play` (solid triangle, corners rounded by about 2) goes on every Jogar button, always with the label.
+
+## Logo
+
+A game pawn that is also a lab flask, drawn on a 32 unit canvas on a `#1B1D22` square with corners of radius 8.
+
+- `src/assets/logo.svg`: cream pawn (`#F4F0E6`) with purple potion (`#8E6BFF`), for 32px and up. Used beside the site's name, in the link preview and, with square corners, as the phone icon `public/icon-180.png`.
+- `public/icon.svg`: the favicon. Purple only, without the bubbles, and redrawn on a 16 unit canvas so its parts stay apart at 16px.
+- A pawn that doubles as an R was tried and dropped.

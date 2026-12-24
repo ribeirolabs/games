@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import Players from '../components/Players.astro';
 import { gamePath, games, gameStyle, homePath, type Game } from '../data/games';
@@ -28,7 +29,7 @@ const others = games.filter((other) => other !== game);
     <div class="hero">
       <div class="inner">
         <header>
-          <a class="brand" href={homePath}>ribeirolabs.games</a>
+          <a class="brand" href={homePath}><Brand /></a>
           <a class="back" href={homePath}>← Todos os jogos</a>
         </header>
         <div class="product">
