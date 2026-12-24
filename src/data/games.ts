@@ -1,0 +1,191 @@
+import type { ImageMetadata } from 'astro';
+import comidinhaIcon from '../assets/jogos/comidinha/icone.png';
+import comidinha1 from '../assets/jogos/comidinha/1.webp';
+import comidinha2 from '../assets/jogos/comidinha/2.webp';
+import comidinha3 from '../assets/jogos/comidinha/3.webp';
+import scoopIcon from '../assets/jogos/scoop/icone.png';
+import scoop1 from '../assets/jogos/scoop/1.webp';
+import scoop2 from '../assets/jogos/scoop/2.webp';
+import scoop3 from '../assets/jogos/scoop/3.webp';
+import palavraOcultaIcon from '../assets/jogos/palavra-oculta/icone.png';
+import palavraOculta1 from '../assets/jogos/palavra-oculta/1.webp';
+import palavraOculta2 from '../assets/jogos/palavra-oculta/2.webp';
+import palavraOculta3 from '../assets/jogos/palavra-oculta/3.webp';
+import pontinhosIcon from '../assets/jogos/pontinhos/icone.png';
+import pontinhos1 from '../assets/jogos/pontinhos/1.webp';
+import pontinhos2 from '../assets/jogos/pontinhos/2.webp';
+import pontinhos3 from '../assets/jogos/pontinhos/3.webp';
+import perguntaOcultaIcon from '../assets/jogos/pergunta-oculta/icone.png';
+import perguntaOculta1 from '../assets/jogos/pergunta-oculta/1.webp';
+import perguntaOculta2 from '../assets/jogos/pergunta-oculta/2.webp';
+import perguntaOculta3 from '../assets/jogos/pergunta-oculta/3.webp';
+
+interface Shot {
+  src: ImageMetadata;
+  alt: string;
+}
+
+export interface Game {
+  /** Address of the detail page: /scoop/ */
+  slug: string;
+  name: string;
+  /** Where the game itself lives. */
+  url: string;
+  tagline: string;
+  description: string;
+  players: string;
+  /** Can be played over the internet, not only on the same screen. */
+  online: boolean;
+  screen: string;
+  language: string;
+  steps: { title: string; text: string }[];
+  icon: ImageMetadata;
+  /** 16:10. The first is the cover, the second goes beside "Como se joga". */
+  shots: [Shot, Shot, Shot];
+  /** The game's own typeface. `scale` evens out fonts that look bigger or smaller. */
+  lettering: { font: string; weight: number; scale: number; caps?: boolean };
+  /** The home page mixes `main` half and half with the page background. */
+  colors: { main: string; ink: string; soft: string; button: string; buttonInk: string };
+}
+
+/** In the order shown on the home page. */
+export const games: Game[] = [
+  {
+    slug: 'comidinha',
+    name: 'Comidinha',
+    url: 'https://ribeirolabs.github.io/games-comidinha/',
+    tagline: 'Um restaurante em miniatura para crianças que ainda não leem.',
+    description: 'A chef anota o pedido na mesa, prepara a comida e entrega o prato. O cliente responde com um certinho ou um X. Não tem nada para ler.',
+    players: '1 jogador',
+    online: false,
+    screen: 'Tablet ou celular',
+    language: 'Sem texto',
+    steps: [
+      { title: 'Anote o pedido', text: 'O cliente mostra o que quer comer com desenhos.' },
+      { title: 'Cozinhe', text: 'Corte, frite e monte o prato com o dedo.' },
+      { title: 'Entregue', text: 'Se o prato estiver certo, o cliente come tudo.' },
+    ],
+    icon: comidinhaIcon,
+    shots: [
+      { src: comidinha1, alt: 'A chef na porta do restaurante' },
+      { src: comidinha2, alt: 'Hambúrguer na chapa e batata na fritadeira' },
+      { src: comidinha3, alt: 'A chef rindo com um coração' },
+    ],
+    lettering: { font: "'Baloo 2', 'Trebuchet MS', sans-serif", weight: 800, scale: 1 },
+    colors: { main: '#7C2B12', ink: '#FFEFE0', soft: '#F6CFB8', button: '#FFC58F', buttonInk: '#4A1808' },
+  },
+  {
+    slug: 'scoop',
+    name: 'Scoop',
+    url: 'https://scoop.ribeirolabs.games/',
+    tagline: 'Treze cartas, três linhas e noventa segundos.',
+    description: 'Pôquer chinês fechado para jogar online com até três amigos. Todo mundo arruma as cartas ao mesmo tempo. Dá para jogar sozinho, sem relógio.',
+    players: '1 a 4 jogadores',
+    online: true,
+    screen: 'Celular ou computador',
+    language: 'Inglês',
+    steps: [
+      { title: 'Receba as cartas', text: 'São 15 na mão, e 13 vão para a mesa.' },
+      { title: 'Monte três linhas', text: 'Cada linha precisa ser pelo menos tão forte quanto a de cima.' },
+      { title: 'Compare', text: 'Ganhar as três linhas de alguém é um scoop.' },
+    ],
+    icon: scoopIcon,
+    shots: [
+      { src: scoop1, alt: 'Três amigos em volta da mesa de cartas' },
+      { src: scoop2, alt: 'A mesa com as três linhas sendo montadas' },
+      { src: scoop3, alt: 'A tela que aparece quando alguém faz um scoop' },
+    ],
+    lettering: { font: "'Jacquard 24', 'Old English Text MT', serif", weight: 400, scale: 1.3 },
+    colors: { main: '#6A1F3C', ink: '#FBEFD9', soft: '#EBCFD0', button: '#F5B83D', buttonInk: '#1B1020' },
+  },
+  {
+    slug: 'palavra-oculta',
+    name: 'Palavra Oculta',
+    url: 'https://ribeirolabs.github.io/games-palavra-oculta/',
+    tagline: 'Jogo da forca com cartas de poder.',
+    description: 'Peça letras, chute a palavra para ganhar mais pontos e use cartas para bloquear, roubar e se defender. Para jogar em volta da TV.',
+    players: '2 a 8 jogadores',
+    online: false,
+    screen: 'Computador ou TV',
+    language: 'Português',
+    steps: [
+      { title: 'Peça uma letra', text: 'Cada letra certa vale pontos e mantém a sua vez.' },
+      { title: 'Use suas cartas', text: 'Bloqueie, roube cartas ou guarde uma defesa.' },
+      { title: 'Chute a palavra', text: 'Quanto antes acertar, mais pontos ela vale.' },
+    ],
+    icon: palavraOcultaIcon,
+    shots: [
+      { src: palavraOculta1, alt: 'Carta com o símbolo do jogo sobre a mesa' },
+      { src: palavraOculta2, alt: 'A palavra na TV, com letras abertas e fechadas' },
+      { src: palavraOculta3, alt: 'As cartas de ataque, defesa e vantagem' },
+    ],
+    lettering: { font: "'Frank Ruhl Libre', Georgia, serif", weight: 700, scale: 0.86, caps: true },
+    colors: { main: '#1E3A33', ink: '#F5EBD3', soft: '#C9D3C4', button: '#DDBB69', buttonInk: '#1B1A14' },
+  },
+  {
+    slug: 'pontinhos',
+    name: 'Pontinhos',
+    url: 'https://ribeirolabs.github.io/games-pontinhos/',
+    tagline: 'O jogo do caderno, agora com dado.',
+    description: 'Dois jogadores dividem o mesmo tablet. O dado diz quantas linhas você desenha, e quem fecha um quadrado fica com ele. Nunca dá empate.',
+    players: '2 jogadores',
+    online: false,
+    screen: 'Tablet',
+    language: 'Português',
+    steps: [
+      { title: 'Desenhe sua inicial', text: 'Ela aparece em cada quadrado que você fechar.' },
+      { title: 'Jogue o dado', text: 'O número é a quantidade de linhas da sua vez.' },
+      { title: 'Feche quadrados', text: 'Quem tiver mais quadrados no fim ganha.' },
+    ],
+    icon: pontinhosIcon,
+    shots: [
+      { src: pontinhos1, alt: 'Tabuleiro com linhas azuis e laranjas' },
+      { src: pontinhos2, alt: 'Os dois jogadores desenham suas iniciais' },
+      { src: pontinhos3, alt: 'Tela de início do Jogo dos Pontinhos' },
+    ],
+    lettering: { font: "'Lexend', 'Trebuchet MS', sans-serif", weight: 700, scale: 0.92 },
+    colors: { main: '#22368F', ink: '#F2F4FF', soft: '#CDD6FF', button: '#FF9F57', buttonInk: '#2A1404' },
+  },
+  {
+    slug: 'pergunta-oculta',
+    name: 'Pergunta Oculta',
+    url: 'https://ribeirolabs.github.io/games-pergunta-oculta/',
+    tagline: 'Descubra a resposta antes de ver a pergunta.',
+    description: 'A pergunta começa escondida e aparece uma palavra por vez. Quanto menos palavras abertas, mais pontos vale o palpite.',
+    players: '2 a 8 jogadores',
+    online: false,
+    screen: 'Computador ou TV',
+    language: 'Português',
+    steps: [
+      { title: 'Escolha um número', text: 'Cada número esconde uma palavra da pergunta.' },
+      { title: 'Dê seu palpite', text: 'Responda em voz alta antes do tempo acabar.' },
+      { title: 'Acertou? Pontos', text: 'Se errar, a vez passa e as palavras ficam abertas.' },
+    ],
+    icon: perguntaOcultaIcon,
+    shots: [
+      { src: perguntaOculta1, alt: 'Pergunta com três palavras abertas' },
+      { src: perguntaOculta2, alt: 'Cadastro dos jogadores com bichinhos' },
+      { src: perguntaOculta3, alt: 'Pergunta com todas as palavras fechadas' },
+    ],
+    lettering: { font: "'Lilita One', 'Arial Black', sans-serif", weight: 400, scale: 1 },
+    colors: { main: '#3D1F8C', ink: '#FFFFFF', soft: '#D9CEF7', button: '#FFC93C', buttonInk: '#24105A' },
+  },
+];
+
+/** CSS variables that dress a section in the game's colors and lettering. */
+export function gameStyle({ colors, lettering }: Game) {
+  return {
+    '--main': colors.main,
+    '--ink': colors.ink,
+    '--soft': colors.soft,
+    '--button': colors.button,
+    '--button-ink': colors.buttonInk,
+    '--font': lettering.font,
+    '--weight': lettering.weight,
+    '--scale': lettering.scale,
+  };
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const homePath = `${base}/`;
+export const gamePath = (game: Game) => `${base}/${game.slug}/`;

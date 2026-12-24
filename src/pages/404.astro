@@ -1,0 +1,53 @@
+---
+import preview from '../assets/preview.png';
+import { homePath } from '../data/games';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Página não encontrada | ribeirolabs.games"
+  description="Esta página não existe."
+  preview={preview}
+  previewAlt="Os jogos da ribeirolabs.games"
+>
+  <main>
+    <h1>Página não encontrada</h1>
+    <p>O endereço pode ter mudado ou sido digitado errado.</p>
+    <a href={homePath}>Ver todos os jogos</a>
+  </main>
+</Page>
+
+<style>
+  main {
+    min-height: 100svh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    margin-top: 12px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--page);
+    font-size: 18px;
+    font-weight: 700;
+  }
+</style>

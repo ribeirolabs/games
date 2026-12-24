@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import { gamePath, gameStyle, type Game } from '../data/games';
+import Icon from './Icon.astro';
+import Players from './Players.astro';
+
+interface Props {
+  game: Game;
+  /** Loads the image right away. For the row at the top of the page. */
+  first?: boolean;
+}
+const { game, first = false } = Astro.props;
+const [cover] = game.shots;
+---
+
+<section class="row" style={gameStyle(game)}>
+  <div class="inner">
+    {/* Same link as "Detalhes", so keyboards and screen readers only get that one. */}
+    <a class="cover" href={gamePath(game)} tabindex="-1" aria-hidden="true">
+      <Image
+        src={cover.src}
+        alt=""
+        widths={[400, 700, 1000, 1280]}
+        sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 56vw, 645px"
+        quality={85}
+        loading={first ? 'eager' : 'lazy'}
+        fetchpriority={first ? 'high' : 'auto'}
+      />
+    </a>
+    <div class="text">
+      <Image class="icon" src={game.icon} alt="" width={60} height={60} densities={[1, 2, 3]} />
+      <h2 class:list={['lettering', { caps: game.lettering.caps }]}>{game.name}</h2>
+      <p>{game.tagline}</p>
+      <div class="meta"><Players game={game} /></div>
+      <div class="actions">
+        <a class="play" href={game.url} aria-label={`Jogar ${game.name}`}><Icon name="play" />Jogar</a>
+        <a class="details" href={gamePath(game)} aria-label={`Detalhes de ${game.name}`}>
+          <Icon name="details" /><span>Detalhes</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .row {
+    /* How far the image climbs into the row above. */
+    --overlap: 72px;
+    background: color-mix(in srgb, var(--main) 50%, var(--page));
+    color: var(--ink);
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 192px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: center;
+  }
+  .row:last-child .inner {
+    padding-bottom: 120px;
+  }
+  .row:nth-child(even) .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+  .row:nth-child(even) .cover {
+    order: 2;
+  }
+  .cover {
+    align-self: start;
+    margin-top: calc(-1 * var(--overlap));
+    border-radius: 20px;
+    box-shadow: 0 20px 44px -12px rgb(0 0 0 / 0.6);
+  }
+  .cover img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 40px;
+    min-width: 0;
+  }
+  .icon {
+    border-radius: 14px;
+  }
+  h2 {
+    font-size: calc(clamp(46px, 5.4vw, 60px) * var(--scale));
+    line-height: 1;
+  }
+  p {
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--soft);
+  }
+  .meta {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .play,
+  .details {
+    min-height: 54px;
+    font-size: 18px;
+  }
+  .play {
+    padding: 0 30px 0 22px;
+  }
+  .details {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 24px 0 16px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    font-weight: 600;
+    transition: background-color 0.15s;
+  }
+  .details:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  @media (max-width: 960px) {
+    .details {
+      width: 54px;
+      padding: 0;
+    }
+    .details span {
+      display: none;
+    }
+  }
+  @media (max-width: 820px) {
+    .row {
+      --overlap: 48px;
+    }
+    .inner,
+    .row:nth-child(even) .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 0 20px 128px;
+    }
+    .row:last-child .inner {
+      padding-bottom: 56px;
+    }
+    .row:nth-child(even) .cover {
+      order: 0;
+    }
+    .text {
+      padding-top: 0;
+    }
+    h2 {
+      font-size: calc(min(60px, 17vw) * var(--scale));
+    }
+    .actions {
+      align-self: stretch;
+      margin-top: 12px;
+    }
+    .play {
+      flex: 1;
+      min-height: 56px;
+    }
+    .details {
+      flex: none;
+      width: 56px;
+      min-height: 56px;
+    }
+  }
+</style>

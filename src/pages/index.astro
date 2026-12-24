@@ -1,0 +1,40 @@
+---
+import preview from '../assets/preview.png';
+import GameRow from '../components/GameRow.astro';
+import { games } from '../data/games';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="ribeirolabs.games"
+  description="Jogos para jogar no navegador, sozinho ou com a família e os amigos."
+  preview={preview}
+  previewAlt="Os jogos da ribeirolabs.games"
+>
+  <header><h1>ribeirolabs.games</h1></header>
+  <main>
+    {games.map((game, i) => <GameRow game={game} first={i === 0} />)}
+  </main>
+</Page>
+
+<style>
+  header {
+    max-width: 1200px;
+    height: 160px;
+    margin: 0 auto;
+    /* The bottom part sits behind the first game's image. */
+    padding: 0 40px 72px;
+    display: flex;
+    align-items: center;
+  }
+  h1 {
+    font-size: 19px;
+    font-weight: 700;
+  }
+  @media (max-width: 820px) {
+    header {
+      height: 116px;
+      padding: 0 20px 48px;
+    }
+  }
+</style>

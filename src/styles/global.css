@@ -1,0 +1,91 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/jacquard-24/latin-400.css';
+@import '@fontsource/frank-ruhl-libre/latin-700.css';
+@import '@fontsource/lexend/latin-700.css';
+@import '@fontsource/lilita-one/latin-400.css';
+
+:root {
+  --page: #0f1012;
+  --text: #f4f4f2;
+  --muted: #a6a9b0;
+  --line: #2b2d32;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Schibsted Grotesk Variable', 'Segoe UI', sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* A game's name in the game's own typeface. */
+.lettering {
+  font-family: var(--font);
+  font-weight: var(--weight);
+}
+
+.lettering.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 700;
+  transition: filter 0.15s;
+}
+
+.play:hover {
+  filter: brightness(1.08);
+}

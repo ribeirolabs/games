@@ -1,0 +1,28 @@
+---
+import type { Game } from '../data/games';
+import Icon from './Icon.astro';
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+---
+
+<span class="players">
+  {game.players}
+  {game.online && <span class="online"><Icon name="online" />Online</span>}
+</span>
+
+<style>
+  .players {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 14px;
+  }
+  .online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
