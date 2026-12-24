@@ -25,37 +25,37 @@ const COVERS = {
   scoop: {
     side: 'left', screen: '2.webp', rim: '#F6EAD0', radius: 0,
     pieces: [
-      { art: piece('as.png'), x: 1255, y: 800, w: 205, turn: -9 },
-      { art: piece('rei.png'), x: 1405, y: 835, w: 205, turn: 10 },
-      { art: piece('gato.png'), x: 1235, y: 185, w: 290, turn: 8 },
+      { art: piece('as.png'), x: 1245, y: 815, w: 205, turn: -9 },
+      { art: piece('rei.png'), x: 1395, y: 850, w: 205, turn: 10 },
+      { art: piece('gato.png'), x: 1235, y: 150, w: 290, turn: 8 },
     ],
   },
   pontinhos: {
     side: 'right', screen: '1.webp', rim: '#FFFFFF', radius: 44,
     pieces: [
       { art: dice, x: 270, y: 830, w: 255, turn: -13 },
-      { art: box, x: 345, y: 195, w: 215, turn: -10 },
+      { art: box, x: 215, y: 190, w: 195, turn: -10 },
     ],
   },
   'palavra-oculta': {
     side: 'left', screen: '2.webp', rim: '#B9A06A', radius: 30,
     pieces: [
-      { art: piece('maldicao.png'), x: 1215, y: 760, w: 245, turn: -10 },
-      { art: piece('tudo-ou-nada.png'), x: 1400, y: 795, w: 255, turn: 9 },
+      { art: piece('maldicao.png'), x: 1200, y: 790, w: 245, turn: -10 },
+      { art: piece('tudo-ou-nada.png'), x: 1385, y: 825, w: 255, turn: 9 },
     ],
   },
   comidinha: {
     side: 'right', screen: '1.webp', rim: '#FFFFFF', radius: 48,
     pieces: [
       { art: piece('pizza.webp'), x: 300, y: 850, w: 440, turn: -8 },
-      { art: piece('fritas.webp'), x: 1385, y: 210, w: 270, turn: 12 },
+      { art: piece('fritas.webp'), x: 1420, y: 195, w: 270, turn: 12 },
     ],
   },
   'pergunta-oculta': {
     side: 'left', screen: '2.webp', rim: '#FFC93C', radius: 44,
     pieces: [
-      { art: piece('fox.svg'), x: 1385, y: 800, w: 330, turn: 8 },
-      { art: piece('frog.svg'), x: 1270, y: 205, w: 230, turn: 10 },
+      { art: piece('fox.svg'), x: 1380, y: 815, w: 330, turn: 8 },
+      { art: piece('frog.svg'), x: 1355, y: 175, w: 230, turn: 10 },
     ],
   },
 };
@@ -67,7 +67,7 @@ const page = ({ side, screen, rim, radius, pieces }, slug) => {
     body { position: relative; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
     .far { position: absolute; inset: 0; perspective: 2000px; filter: drop-shadow(0 44px 36px #0008); }
     .screen { position: absolute; left: 140px; top: 130px; width: 1320px; height: 830px; padding: 15px; background: ${rim}; border-radius: ${radius}px;
-      transform: rotateX(16deg) rotateY(${turn * 20}deg) rotateZ(${turn * 3}deg); }
+      transform: rotateX(9deg) rotateY(${turn * 11}deg) rotateZ(${turn * 1.5}deg); }
     .screen img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: ${Math.max(0, radius - 14)}px; }
     .piece { position: absolute; transform: translate(-50%, -50%) rotate(var(--turn)); filter: drop-shadow(0 26px 20px #0008); }
     .piece > * { display: block; width: 100%; height: auto; }
