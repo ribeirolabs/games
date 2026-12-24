@@ -1,25 +1,21 @@
 import type { ImageMetadata } from 'astro';
-import comidinhaCover from '../assets/jogos/comidinha/capa.webp';
+import { covers, type Cover } from './covers';
 import comidinhaIcon from '../assets/jogos/comidinha/icone.png';
 import comidinha1 from '../assets/jogos/comidinha/1.webp';
 import comidinha2 from '../assets/jogos/comidinha/2.webp';
 import comidinha3 from '../assets/jogos/comidinha/3.webp';
-import scoopCover from '../assets/jogos/scoop/capa.webp';
 import scoopIcon from '../assets/jogos/scoop/icone.png';
 import scoop1 from '../assets/jogos/scoop/1.webp';
 import scoop2 from '../assets/jogos/scoop/2.webp';
 import scoop3 from '../assets/jogos/scoop/3.webp';
-import palavraOcultaCover from '../assets/jogos/palavra-oculta/capa.webp';
 import palavraOcultaIcon from '../assets/jogos/palavra-oculta/icone.png';
 import palavraOculta1 from '../assets/jogos/palavra-oculta/1.webp';
 import palavraOculta2 from '../assets/jogos/palavra-oculta/2.webp';
 import palavraOculta3 from '../assets/jogos/palavra-oculta/3.webp';
-import pontinhosCover from '../assets/jogos/pontinhos/capa.webp';
 import pontinhosIcon from '../assets/jogos/pontinhos/icone.png';
 import pontinhos1 from '../assets/jogos/pontinhos/1.webp';
 import pontinhos2 from '../assets/jogos/pontinhos/2.webp';
 import pontinhos3 from '../assets/jogos/pontinhos/3.webp';
-import perguntaOcultaCover from '../assets/jogos/pergunta-oculta/capa.webp';
 import perguntaOcultaIcon from '../assets/jogos/pergunta-oculta/icone.png';
 import perguntaOculta1 from '../assets/jogos/pergunta-oculta/1.webp';
 import perguntaOculta2 from '../assets/jogos/pergunta-oculta/2.webp';
@@ -45,8 +41,8 @@ export interface Game {
   language: string;
   steps: { title: string; text: string }[];
   icon: ImageMetadata;
-  /** The tilted screen on the home page, drawn by art/capas.mjs. */
-  cover: ImageMetadata;
+  /** The tilted screen on the home page and the pieces in front of it. */
+  cover: Cover;
   /** 16:10. The first opens the detail page, the second goes beside "Como se joga". */
   shots: [Shot, Shot, Shot];
   /** The game's own typeface. `scale` evens out fonts that look bigger or smaller. */
@@ -73,7 +69,7 @@ export const games: Game[] = [
       { title: 'Compare', text: 'Ganhar as três linhas de alguém é um scoop.' },
     ],
     icon: scoopIcon,
-    cover: scoopCover,
+    cover: covers.scoop,
     shots: [
       { src: scoop1, alt: 'Três amigos em volta da mesa de cartas' },
       { src: scoop2, alt: 'A mesa com as três linhas sendo montadas' },
@@ -98,7 +94,7 @@ export const games: Game[] = [
       { title: 'Feche quadrados', text: 'Quem tiver mais quadrados no fim ganha.' },
     ],
     icon: pontinhosIcon,
-    cover: pontinhosCover,
+    cover: covers.pontinhos,
     shots: [
       { src: pontinhos1, alt: 'Tabuleiro com linhas azuis e laranjas' },
       { src: pontinhos2, alt: 'Os dois jogadores desenham suas iniciais' },
@@ -123,7 +119,7 @@ export const games: Game[] = [
       { title: 'Chute a palavra', text: 'Quanto antes acertar, mais pontos ela vale.' },
     ],
     icon: palavraOcultaIcon,
-    cover: palavraOcultaCover,
+    cover: covers['palavra-oculta'],
     shots: [
       { src: palavraOculta1, alt: 'A carta do jogo na frente de quatro cartas de poder' },
       { src: palavraOculta2, alt: 'Partida com cinco jogadores e a palavra meio aberta na mesa' },
@@ -148,7 +144,7 @@ export const games: Game[] = [
       { title: 'Entregue', text: 'Se o prato estiver certo, o cliente come tudo.' },
     ],
     icon: comidinhaIcon,
-    cover: comidinhaCover,
+    cover: covers.comidinha,
     shots: [
       { src: comidinha1, alt: 'A chef na porta do restaurante' },
       { src: comidinha2, alt: 'Hambúrguer na chapa e batata na fritadeira' },
@@ -173,7 +169,7 @@ export const games: Game[] = [
       { title: 'Acertou? Pontos', text: 'Se errar, a vez passa e as palavras ficam abertas.' },
     ],
     icon: perguntaOcultaIcon,
-    cover: perguntaOcultaCover,
+    cover: covers['pergunta-oculta'],
     shots: [
       { src: perguntaOculta1, alt: 'O nome do jogo com cartas numeradas e quatro bichinhos' },
       { src: perguntaOculta2, alt: 'Partida com cinco das quinze palavras abertas e o tempo correndo' },

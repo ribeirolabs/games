@@ -31,4 +31,6 @@ The build reads the address from the Pages settings, so the links work on `ribei
 
 ## Home page covers
 
-The tilted screens on the home page are `src/assets/jogos/<slug>/capa.webp`. `art/capas.mjs` draws them from each game's screenshot and the loose pieces in `art/pecas/`, which come from the games. After changing a screenshot, run `node art/capas.mjs <slug>`.
+Each cover on the home page is a tilted screen with loose pieces in front of it. `src/components/GameCover.astro` tilts and animates them, and `src/data/covers.ts` says where each piece goes.
+
+The layers are `tela.webp` and `peca-*.webp` in `src/assets/jogos/<slug>/`. `art/capas.mjs` draws them from each game's screenshot and the pieces in `art/pecas/`, which come from the games. After changing a screenshot, run `node art/capas.mjs <slug>`.

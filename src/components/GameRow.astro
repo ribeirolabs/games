@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { gamePath, gameStyle, type Game } from '../data/games';
+import GameCover from './GameCover.astro';
 import Icon from './Icon.astro';
 import Players from './Players.astro';
 
@@ -16,15 +17,7 @@ const { game, first = false } = Astro.props;
   <div class="inner">
     {/* Same link as "Detalhes", so keyboards and screen readers only get that one. */}
     <a class="cover" href={gamePath(game)} tabindex="-1" aria-hidden="true">
-      <Image
-        src={game.cover}
-        alt=""
-        widths={[480, 800, 1200, 1600]}
-        sizes="(max-width: 820px) 100vw, (max-width: 1200px) 66vw, 774px"
-        quality={85}
-        loading={first ? 'eager' : 'lazy'}
-        fetchpriority={first ? 'high' : 'auto'}
-      />
+      <GameCover cover={game.cover} first={first} />
     </a>
     <div class="text">
       <Image class="icon" src={game.icon} alt="" width={60} height={60} densities={[1, 2, 3]} />
@@ -73,22 +66,18 @@ const { game, first = false } = Astro.props;
     margin-top: calc(-1 * var(--overlap));
     margin-left: -9%;
     width: 120%;
-    transition: transform 0.25s ease-out;
+    /* The screen turns to face the text. */
+    --side: 1;
+    container-type: inline-size;
   }
   .row:nth-child(even) .cover {
+    --side: -1;
     margin-left: -13%;
   }
-  .cover img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .cover:hover {
-      transform: translateY(-8px) scale(1.015);
-    }
-  }
   .text {
+    /* In front of the cover, which reaches into this column. */
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
