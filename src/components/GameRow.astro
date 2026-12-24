@@ -20,8 +20,10 @@ const { game, first = false } = Astro.props;
       <GameCover cover={game.cover} first={first} />
     </a>
     <div class="text">
-      <Image class="icon" src={game.icon} alt="" width={60} height={60} densities={[1, 2, 3]} />
-      <h2 class:list={['lettering', { caps: game.lettering.caps }]}>{game.name}</h2>
+      <div class="title">
+        <Image class="icon" src={game.icon} alt="" width={60} height={60} densities={[1, 2, 3]} />
+        <h2 class:list={['lettering', { caps: game.lettering.caps }]}>{game.name}</h2>
+      </div>
       <p>{game.tagline}</p>
       <div class="meta"><Players game={game} /></div>
       <div class="actions">
@@ -85,7 +87,14 @@ const { game, first = false } = Astro.props;
     padding-top: 40px;
     min-width: 0;
   }
+  .title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
   .icon {
+    flex: none;
     border-radius: 14px;
   }
   h2 {
@@ -159,8 +168,13 @@ const { game, first = false } = Astro.props;
     .text {
       padding-top: 0;
     }
+    .title {
+      flex-direction: row;
+      align-items: center;
+    }
+    /* What is left beside the icon has to fit the longest word, "Comidinha". */
     h2 {
-      font-size: calc(min(60px, 17vw) * var(--scale));
+      font-size: calc(min(56px, (100vw - 116px) / 4.95) * var(--scale));
     }
     .actions {
       align-self: stretch;
