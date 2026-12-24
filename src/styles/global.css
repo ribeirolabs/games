@@ -83,9 +83,53 @@ a {
   background: var(--button);
   color: var(--button-ink);
   font-weight: 700;
-  transition: filter 0.15s;
 }
 
 .play:hover {
   filter: brightness(1.08);
+}
+
+/* Buttons lift and wobble once under the mouse. */
+.play,
+.details {
+  position: relative;
+  transition:
+    transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 0.15s,
+    background-color 0.15s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.play, .details):hover {
+    transform: translateY(-4px);
+    animation: wobble 0.5s ease-out;
+  }
+  /* Keeps the mouse on the button while it moves up. */
+  :is(.play, .details):hover::after {
+    content: '';
+    position: absolute;
+    inset: -4px -5px -12px;
+  }
+  :is(.play, .details):active {
+    transform: scale(0.97);
+    animation: none;
+  }
+}
+
+@keyframes wobble {
+  from {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  55% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+  78% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-4px);
+  }
 }
