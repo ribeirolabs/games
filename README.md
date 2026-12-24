@@ -16,11 +16,17 @@ npm run build   # type check and production build, in dist/
 
 Everything about a game (texts, colors, typeface, images, address) is in `src/data/games.ts`. The home page, the detail page and the "Outros jogos" list come from it, in the order of the list.
 
-1. Put `icone.png` (192 x 192) and three 16:10 images, 1280 px wide, in `src/assets/jogos/<slug>/`. The first image is the cover and the link preview, and the second goes beside "Como se joga".
+1. Put `icone.png` (192 x 192) and three 16:10 images, 1280 px wide, in `src/assets/jogos/<slug>/`. The first image is the cover, and the second goes beside "Como se joga".
 2. Add the game to `src/data/games.ts`. Set `online: true` only if it can be played over the internet.
 3. If it uses a new typeface, install its `@fontsource` package and import it in `src/styles/global.css`. A page only downloads the typefaces it shows.
 
-`src/assets/preview.png` is the home page's link preview. It is a fixed picture of the current games, so replace it when the list changes.
+## Link previews
+
+The pictures shown when someone shares a link are `src/assets/preview.webp` for the home page and `src/assets/jogos/<slug>/preview.webp` for each game. `art/previews.mjs` draws them from the home page itself, with the same covers, colors, lettering and taglines.
+
+- After changing any of those, run `node art/previews.mjs <slug>`, or `inicio` for the home page. With no name it draws them all.
+- For a new game, first copy any other game's `preview.webp` into its folder, because the site needs the file to start.
+- The home page's picture has places for five covers, set in `homeStyle`. Adjust them when the number of games changes.
 
 ## Deploy
 
