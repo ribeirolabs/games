@@ -14,15 +14,15 @@ interface Props {
   game: Game;
 }
 const { game } = Astro.props;
-const [cover, gameplay] = game.shots;
+const gameplay = game.shots[1];
 const others = games.filter((other) => other !== game);
 ---
 
 <Page
   title={`${game.name} | ribeirolabs.games`}
   description={game.tagline}
-  preview={cover.src}
-  previewAlt={cover.alt}
+  preview={game.preview}
+  previewAlt={`${game.name}: ${game.tagline}`}
   themeColor={game.colors.main}
 >
   <div style={gameStyle(game)}>

@@ -1,22 +1,27 @@
 import type { ImageMetadata } from 'astro';
 import { covers, type Cover } from './covers';
 import comidinhaIcon from '../assets/jogos/comidinha/icone.png';
+import comidinhaPreview from '../assets/jogos/comidinha/preview.webp';
 import comidinha1 from '../assets/jogos/comidinha/1.webp';
 import comidinha2 from '../assets/jogos/comidinha/2.webp';
 import comidinha3 from '../assets/jogos/comidinha/3.webp';
 import scoopIcon from '../assets/jogos/scoop/icone.png';
+import scoopPreview from '../assets/jogos/scoop/preview.webp';
 import scoop1 from '../assets/jogos/scoop/1.webp';
 import scoop2 from '../assets/jogos/scoop/2.webp';
 import scoop3 from '../assets/jogos/scoop/3.webp';
 import palavraOcultaIcon from '../assets/jogos/palavra-oculta/icone.png';
+import palavraOcultaPreview from '../assets/jogos/palavra-oculta/preview.webp';
 import palavraOculta1 from '../assets/jogos/palavra-oculta/1.webp';
 import palavraOculta2 from '../assets/jogos/palavra-oculta/2.webp';
 import palavraOculta3 from '../assets/jogos/palavra-oculta/3.webp';
 import pontinhosIcon from '../assets/jogos/pontinhos/icone.png';
+import pontinhosPreview from '../assets/jogos/pontinhos/preview.webp';
 import pontinhos1 from '../assets/jogos/pontinhos/1.webp';
 import pontinhos2 from '../assets/jogos/pontinhos/2.webp';
 import pontinhos3 from '../assets/jogos/pontinhos/3.webp';
 import perguntaOcultaIcon from '../assets/jogos/pergunta-oculta/icone.png';
+import perguntaOcultaPreview from '../assets/jogos/pergunta-oculta/preview.webp';
 import perguntaOculta1 from '../assets/jogos/pergunta-oculta/1.webp';
 import perguntaOculta2 from '../assets/jogos/pergunta-oculta/2.webp';
 import perguntaOculta3 from '../assets/jogos/pergunta-oculta/3.webp';
@@ -41,6 +46,8 @@ export interface Game {
   language: string;
   steps: { title: string; text: string }[];
   icon: ImageMetadata;
+  /** Shown when someone shares the game's page. 1200 x 630, drawn by art/previews.mjs. */
+  preview: ImageMetadata;
   /** The tilted screen on the home page and the pieces in front of it. */
   cover: Cover;
   /** 16:10. The first opens the detail page, the second goes beside "Como se joga". */
@@ -69,6 +76,7 @@ export const games: Game[] = [
       { title: 'Compare', text: 'Ganhar as três linhas de alguém é um scoop.' },
     ],
     icon: scoopIcon,
+    preview: scoopPreview,
     cover: covers.scoop,
     shots: [
       { src: scoop1, alt: 'Três amigos em volta da mesa de cartas' },
@@ -94,6 +102,7 @@ export const games: Game[] = [
       { title: 'Feche quadrados', text: 'Quem tiver mais quadrados no fim ganha.' },
     ],
     icon: pontinhosIcon,
+    preview: pontinhosPreview,
     cover: covers.pontinhos,
     shots: [
       { src: pontinhos1, alt: 'Tabuleiro com linhas azuis e laranjas' },
@@ -119,6 +128,7 @@ export const games: Game[] = [
       { title: 'Chute a palavra', text: 'Quanto antes acertar, mais pontos ela vale.' },
     ],
     icon: palavraOcultaIcon,
+    preview: palavraOcultaPreview,
     cover: covers['palavra-oculta'],
     shots: [
       { src: palavraOculta1, alt: 'A carta do jogo na frente de quatro cartas de poder' },
@@ -144,6 +154,7 @@ export const games: Game[] = [
       { title: 'Entregue', text: 'Se o prato estiver certo, o cliente come tudo.' },
     ],
     icon: comidinhaIcon,
+    preview: comidinhaPreview,
     cover: covers.comidinha,
     shots: [
       { src: comidinha1, alt: 'A chef na porta do restaurante' },
@@ -169,6 +180,7 @@ export const games: Game[] = [
       { title: 'Acertou? Pontos', text: 'Se errar, a vez passa e as palavras ficam abertas.' },
     ],
     icon: perguntaOcultaIcon,
+    preview: perguntaOcultaPreview,
     cover: covers['pergunta-oculta'],
     shots: [
       { src: perguntaOculta1, alt: 'O nome do jogo com cartas numeradas e quatro bichinhos' },
