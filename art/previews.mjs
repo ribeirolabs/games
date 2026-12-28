@@ -29,18 +29,17 @@ const gameStyle = `
   .brand { position: absolute; left: 0; bottom: 48px; gap: 12px; font-size: 25px; }
 `;
 
-/** The name on top and the covers side by side below it, the ones in the middle in front. */
+/** The name on top and two rows of three covers below it, the first three games in front. */
 const homeStyle = `
   body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
-  .brand { position: absolute; inset: 48px 0 auto; justify-content: center; gap: 24px; font-size: 80px; letter-spacing: -0.02em; }
-  .cover { width: 560px; }
-  .cover:nth-of-type(1) { left: 320px; top: 238px; z-index: 3; --side: 0; }
-  .cover:nth-of-type(2) { left: 55px; top: 218px; z-index: 2; --side: 1; }
-  .cover:nth-of-type(3) { left: 585px; top: 218px; z-index: 2; --side: -1; }
-  .cover:nth-of-type(4) { left: -190px; top: 198px; z-index: 1; --side: 1; }
-  .cover:nth-of-type(5) { left: 830px; top: 198px; z-index: 1; --side: -1; }
-  /* Its screen is hidden, so this piece would float alone. */
-  .cover:nth-of-type(4) .piece:last-child { display: none; }
+  .brand { position: absolute; inset: 32px 0 auto; justify-content: center; gap: 20px; font-size: 62px; letter-spacing: -0.02em; }
+  .cover { width: 400px; }
+  .cover:nth-of-type(1) { left: 400px; top: 352px; z-index: 2; --side: 0; }
+  .cover:nth-of-type(2) { left: 5px; top: 348px; z-index: 2; --side: 1; }
+  .cover:nth-of-type(3) { left: 795px; top: 348px; z-index: 2; --side: -1; }
+  .cover:nth-of-type(4) { left: 400px; top: 172px; z-index: 1; --side: 0; }
+  .cover:nth-of-type(5) { left: 5px; top: 168px; z-index: 1; --side: 1; }
+  .cover:nth-of-type(6) { left: 795px; top: 168px; z-index: 1; --side: -1; }
 `;
 
 const server = await dev({ root, base: '/', logLevel: 'error' });

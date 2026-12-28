@@ -26,7 +26,7 @@ The pictures shown when someone shares a link are `src/assets/preview.webp` for 
 
 - After changing any of those, run `node art/previews.mjs <slug>`, or `inicio` for the home page. With no name it draws them all.
 - For a new game, first copy any other game's `preview.webp` into its folder, because the site needs the file to start.
-- The home page's picture has places for five covers, set in `homeStyle`. Adjust them when the number of games changes.
+- The home page's picture has places for six covers, set in `homeStyle`. Adjust them when the number of games changes.
 
 ## Deploy
 

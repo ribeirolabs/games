@@ -9,6 +9,10 @@ import quadrado from '../assets/jogos/pontinhos/peca-quadrado.webp';
 import palavraOcultaScreen from '../assets/jogos/palavra-oculta/tela.webp';
 import maldicao from '../assets/jogos/palavra-oculta/peca-maldicao.webp';
 import tudoOuNada from '../assets/jogos/palavra-oculta/peca-tudo-ou-nada.webp';
+import pedritoScreen from '../assets/jogos/pedrito/tela.webp';
+import verso from '../assets/jogos/pedrito/peca-verso.webp';
+import dama from '../assets/jogos/pedrito/peca-dama.webp';
+import nove from '../assets/jogos/pedrito/peca-nove.webp';
 import comidinhaScreen from '../assets/jogos/comidinha/tela.webp';
 import pizza from '../assets/jogos/comidinha/peca-pizza.webp';
 import fritas from '../assets/jogos/comidinha/peca-fritas.webp';
@@ -25,7 +29,7 @@ export interface Cover {
 /** Positions and image sizes are in units of a cover this big. */
 export const COVER = { width: 1600, height: 1120 };
 
-/** The layers of the home page covers, drawn by art/capas.mjs. */
+/** The layers of the home page covers, drawn by art/capas.mjs. Pedrito's come from its own repository. */
 export const covers = {
   scoop: {
     screen: scoopScreen,
@@ -47,6 +51,14 @@ export const covers = {
     pieces: [
       { src: maldicao, x: 1200, y: 790, turn: -10 },
       { src: tudoOuNada, x: 1385, y: 825, turn: 9 },
+    ],
+  },
+  pedrito: {
+    screen: pedritoScreen,
+    pieces: [
+      { src: verso, x: 250, y: 215, turn: -14 },
+      { src: dama, x: 235, y: 850, turn: -11 },
+      { src: nove, x: 1365, y: 850, turn: 11 },
     ],
   },
   comidinha: {
