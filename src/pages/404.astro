@@ -1,21 +1,33 @@
 ---
 import preview from '../assets/preview.webp';
-import { homePath } from '../data/games';
+import { langs, pagePath, ui } from '../data/i18n';
 import Page from '../layouts/Page.astro';
 ---
 
 <Page
-  title="Página não encontrada | ribeirolabs.games"
+  lang="pt"
+  title={`${ui.pt.notFound} | ribeirolabs.games`}
   description="Esta página não existe."
   preview={preview}
-  previewAlt="Os jogos da ribeirolabs.games"
+  previewAlt={ui.pt.sitePreviewAlt}
 >
-  <main>
-    <h1>Página não encontrada</h1>
-    <p>O endereço pode ter mudado ou sido digitado errado.</p>
-    <a href={homePath}>Ver todos os jogos</a>
-  </main>
+  {langs.map((lang) => (
+    <main lang={ui[lang].code} data-lang={lang} hidden={lang !== 'pt'}>
+      <h1>{ui[lang].notFound}</h1>
+      <p>{ui[lang].notFoundText}</p>
+      <a href={pagePath(lang)}>{ui[lang].seeAllGames}</a>
+    </main>
+  ))}
 </Page>
+
+{/* GitHub Pages has a single "not found" page for the whole site, so it picks the language from the address. */}
+<script is:inline define:vars={{ english: pagePath('en') }}>
+  if (location.pathname.startsWith(english)) {
+    document.documentElement.lang = 'en';
+    document.title = 'Page not found | ribeirolabs.games';
+    for (const main of document.querySelectorAll('main')) main.hidden = main.dataset.lang !== 'en';
+  }
+</script>
 
 <style>
   main {
@@ -27,6 +39,9 @@ import Page from '../layouts/Page.astro';
     justify-content: center;
     gap: 16px;
     text-align: center;
+  }
+  main[hidden] {
+    display: none;
   }
   h1 {
     font-size: 34px;

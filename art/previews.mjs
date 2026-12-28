@@ -1,4 +1,4 @@
-// Draws the pictures for link previews, one for the home page and one for each game: node art/previews.mjs [inicio | slug...]
+// Draws the pictures for link previews, one for the home page and one per language for each game: node art/previews.mjs [inicio | slug...]
 // They are the covers, colors and lettering of the home page rearranged, so run it after changing any of those.
 // Needs Playwright with Chromium (npm install --no-save playwright && npx playwright install chromium).
 import { writeFileSync } from 'node:fs';
@@ -51,8 +51,8 @@ const address = `http://localhost:${server.address.port}/`;
 /** Written at the end, because the server reloads the page when one of them changes. */
 const pictures = [];
 
-async function draw(file, style, arrange, slug) {
-  await tab.goto(address);
+async function draw(file, page, style, arrange, slug) {
+  await tab.goto(address + page);
   await tab.evaluate(arrange, slug);
   // The nesting makes these win over the page's own styles.
   await tab.addStyleTag({ content: `:root:root:root { ${shared + style} }` });
@@ -85,9 +85,10 @@ const slugs = await tab.locator('.cover').evaluateAll((links) => links.map((link
 const wanted = process.argv.slice(2);
 const isWanted = (name) => !wanted.length || wanted.includes(name);
 
-if (isWanted('inicio')) await draw('src/assets/preview.webp', homeStyle, arrangeHome);
+if (isWanted('inicio')) await draw('src/assets/preview.webp', '', homeStyle, arrangeHome);
 for (const slug of slugs.filter(isWanted)) {
-  await draw(`src/assets/jogos/${slug}/preview.webp`, gameStyle, arrangeGame, slug);
+  await draw(`src/assets/jogos/${slug}/preview.webp`, '', gameStyle, arrangeGame, slug);
+  await draw(`src/assets/jogos/${slug}/preview-en.webp`, 'en/', gameStyle, arrangeGame, slug);
 }
 
 await browser.close();

@@ -1,0 +1,67 @@
+---
+import { otherLang, pagePath, ui, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  /** The page to open in the other language, as in `pagePath`. */
+  page?: string;
+  /** Shows only "EN" or "PT" on phones, where the line is shared with other links. */
+  compact?: boolean;
+}
+const { lang, page, compact = false } = Astro.props;
+const other = otherLang(lang);
+const { code, name, short } = ui[other];
+---
+
+<a class:list={{ compact }} href={pagePath(other, page)} hreflang={code} lang={code} aria-label={name}>
+  <span class="name">{name}</span>
+  <span class="short">{short}</span>
+</a>
+
+<style>
+  a {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.15s;
+  }
+  a:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  /* A taller area for fingers than the pill shows. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .short {
+    display: none;
+  }
+  @media (max-width: 560px) {
+    .compact {
+      padding: 0 10px;
+    }
+    .compact .name {
+      display: none;
+    }
+    .compact .short {
+      display: inline;
+    }
+  }
+  @media (max-width: 359px) {
+    .name {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
+  }
+</style>
