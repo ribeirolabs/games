@@ -15,6 +15,7 @@ The icons are drawn in `src/components/Icon.astro`.
 - A two-person `multiplayer` icon was tried and dropped, because it also covered games played together on one screen.
 - `details` (solid disc with an i cut out, disc radius 10) opens a game's detail page. With the label "Detalhes" on desktop, alone on phones and narrow windows. It is the one exception to "no text", because the i is the sign people already know for details.
 - `play` (solid triangle, corners rounded by about 2) goes on every Jogar button, always with the label.
+- `globe`, `chevron` and `check` are the line icons of the language menu: a globe, the current language and an arrow that says it opens.
 
 ## Logo
 

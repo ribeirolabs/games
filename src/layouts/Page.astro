@@ -1,9 +1,13 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { langs, otherLang, pagePath, ui, type Lang } from '../data/i18n';
 import '../styles/global.css';
 
 interface Props {
+  lang: Lang;
+  /** The page's address in every language, as in `pagePath`. Leave it out if it has only one. */
+  page?: string;
   title: string;
   description: string;
   /** Picture for link previews, 1200 x 630. */
@@ -11,14 +15,15 @@ interface Props {
   previewAlt: string;
   themeColor?: string;
 }
-const { title, description, preview, previewAlt, themeColor = '#0f1012' } = Astro.props;
+const { lang, page, title, description, preview, previewAlt, themeColor = '#0f1012' } = Astro.props;
+const ogLocale = { pt: 'pt_BR', en: 'en_US' };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const image = await getImage({ src: preview, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 85 });
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={ui[lang].code}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,10 +31,17 @@ const image = await getImage({ src: preview, width: 1200, height: 630, fit: 'cov
     <meta name="description" content={description} />
     <meta name="theme-color" content={themeColor} />
     <link rel="canonical" href={pageUrl} />
+    {page !== undefined && (
+      <Fragment>
+        {langs.map((lang) => <link rel="alternate" hreflang={ui[lang].code} href={new URL(pagePath(lang, page), Astro.site)} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL(pagePath('en', page), Astro.site)} />
+        <meta property="og:locale:alternate" content={ogLocale[otherLang(lang)]} />
+      </Fragment>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${base}/icon.svg`} />
     <link rel="apple-touch-icon" href={`${base}/icon-180.png`} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:site_name" content="ribeirolabs.games" />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />

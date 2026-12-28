@@ -1,24 +1,30 @@
 ---
 import { Image } from 'astro:assets';
-import Brand from '../components/Brand.astro';
-import Icon from '../components/Icon.astro';
-import Players from '../components/Players.astro';
-import { gamePath, games, gameStyle, homePath, type Game } from '../data/games';
-import Page from '../layouts/Page.astro';
+import Brand from '../../components/Brand.astro';
+import Icon from '../../components/Icon.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Players from '../../components/Players.astro';
+import { gamePath, gamesIn, gameStyle, type Game } from '../../data/games';
+import { langParam, langs, pagePath, ui } from '../../data/i18n';
+import Page from '../../layouts/Page.astro';
 
 export function getStaticPaths() {
-  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+  return langs.flatMap(gamesIn).map((game) => ({ params: { lang: langParam(game.lang), slug: game.slug }, props: { game } }));
 }
 
 interface Props {
   game: Game;
 }
 const { game } = Astro.props;
-const gameplay = game.shots[1];
-const others = games.filter((other) => other !== game);
+const t = ui[game.lang];
+const page = `${game.slug}/`;
+const homePath = pagePath(game.lang);
+const others = gamesIn(game.lang).filter((other) => other.slug !== game.slug);
 ---
 
 <Page
+  lang={game.lang}
+  page={page}
   title={`${game.name} | ribeirolabs.games`}
   description={game.tagline}
   preview={game.preview}
@@ -30,13 +36,14 @@ const others = games.filter((other) => other !== game);
       <div class="band"></div>
       <header>
         <a class="brand" href={homePath}><Brand /></a>
-        <a class="back" href={homePath}>← Todos os jogos</a>
+        <a class="back" href={homePath} aria-label={t.allGames}>←<span>&nbsp;{t.allGames}</span></a>
+        <LangSwitch lang={game.lang} page={page} compact />
       </header>
       <div class="stage" id="stage">
         {game.shots.map((shot, i) => (
           <Image
-            src={shot.src}
-            alt={shot.alt}
+            src={shot}
+            alt={game.alts[i]}
             widths={[400, 700, 1000, 1280]}
             sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 60vw, 703px"
             quality={85}
@@ -48,8 +55,8 @@ const others = games.filter((other) => other !== game);
       </div>
       <div class="thumbs" id="thumbs">
         {game.shots.map((shot, i) => (
-          <button type="button" aria-label={`Ver imagem: ${shot.alt}`} aria-pressed={i === 0 ? 'true' : 'false'}>
-            <Image src={shot.src} alt="" widths={[240, 480]} sizes="(max-width: 820px) 30vw, 220px" quality={80} />
+          <button type="button" aria-label={t.showImage(game.alts[i]!)} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <Image src={shot} alt="" widths={[240, 480]} sizes="(max-width: 820px) 30vw, 220px" quality={80} />
           </button>
         ))}
       </div>
@@ -59,19 +66,19 @@ const others = games.filter((other) => other !== game);
           <h1 class:list={['lettering', { caps: game.lettering.caps }]}>{game.name}</h1>
         </div>
         <p>{game.description}</p>
-        <a class="play" href={game.url} aria-label={`Jogar ${game.name}`}><Icon name="play" size={26} />Jogar</a>
+        <a class="play" href={game.url} aria-label={t.playGame(game.name)}><Icon name="play" size={26} />{t.play}</a>
       </div>
       <dl>
-        <div><dt>Quem joga</dt><dd><Players game={game} /></dd></div>
-        <div><dt>Tela</dt><dd>{game.screen}</dd></div>
-        <div><dt>Idioma</dt><dd>{game.language}</dd></div>
+        <div><dt>{t.whoPlays}</dt><dd><Players game={game} /></dd></div>
+        <div><dt>{t.screen}</dt><dd>{game.screen}</dd></div>
+        <div><dt>{t.language}</dt><dd>{game.language}</dd></div>
       </dl>
     </div>
 
     <main class="inner">
       <section class="how">
         <div>
-          <h2>Como se joga</h2>
+          <h2>{t.howToPlay}</h2>
           <ol role="list">
             {game.steps.map((step, i) => (
               <li>
@@ -86,8 +93,8 @@ const others = games.filter((other) => other !== game);
         </div>
         <Image
           class="gameplay"
-          src={gameplay.src}
-          alt={gameplay.alt}
+          src={game.shots[1]}
+          alt={game.alts[1]}
           widths={[400, 700, 1000, 1280]}
           sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 52vw, 607px"
           quality={85}
@@ -95,11 +102,11 @@ const others = games.filter((other) => other !== game);
       </section>
 
       <section class="more">
-        <h2>Outros jogos</h2>
+        <h2>{t.otherGames}</h2>
         <div class="grid">
           {others.map((other) => (
             <a href={gamePath(other)}>
-              <Image src={other.shots[0].src} alt="" widths={[260, 520]} sizes="(max-width: 820px) 45vw, 208px" quality={80} />
+              <Image src={other.shots[0]} alt="" widths={[260, 520]} sizes="(max-width: 820px) 45vw, 208px" quality={80} />
               <strong>{other.name}</strong>
               <span><Players game={other} /></span>
             </a>
@@ -161,7 +168,7 @@ const others = games.filter((other) => other !== game);
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 24px;
+    gap: 0 20px;
   }
   .brand,
   .back {
@@ -174,6 +181,7 @@ const others = games.filter((other) => other !== game);
     font-weight: 700;
   }
   .back {
+    margin-left: auto;
     font-size: 16px;
     font-weight: 600;
   }
@@ -410,6 +418,34 @@ const others = games.filter((other) => other !== game);
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px 16px;
+    }
+  }
+  /* Only the arrow, before the logo. */
+  @media (max-width: 600px) {
+    header {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    .back {
+      order: -1;
+      margin: 0 -4px 0 -10px;
+      padding: 0 10px;
+      font-size: 20px;
+    }
+    .back span {
+      display: none;
+    }
+    .brand {
+      margin-right: auto;
+    }
+  }
+  /* No room for it. The logo goes to the same place. */
+  @media (max-width: 359px) {
+    header {
+      gap: 4px;
+    }
+    .back {
+      display: none;
     }
   }
 </style>

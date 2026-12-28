@@ -1,0 +1,57 @@
+---
+import preview from '../../assets/preview.webp';
+import Brand from '../../components/Brand.astro';
+import GameRow from '../../components/GameRow.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import { gamesIn } from '../../data/games';
+import { langParam, langs, ui, type Lang } from '../../data/i18n';
+import Page from '../../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }));
+}
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Page
+  lang={lang}
+  page=""
+  title="ribeirolabs.games"
+  description={t.siteDescription}
+  preview={preview}
+  previewAlt={t.sitePreviewAlt}
+>
+  <header><h1><Brand /></h1><LangSwitch lang={lang} /></header>
+  <main>
+    {gamesIn(lang).map((game, i) => <GameRow game={game} first={i === 0} />)}
+  </main>
+</Page>
+
+<style>
+  header {
+    max-width: 1200px;
+    height: 160px;
+    margin: 0 auto;
+    /* The bottom part sits behind the first game's image. */
+    padding: 0 40px 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 {
+    display: flex;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  @media (max-width: 820px) {
+    header {
+      height: 116px;
+      padding: 0 20px 56px;
+    }
+  }
+</style>
