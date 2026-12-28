@@ -99,7 +99,7 @@ const others = games.filter((other) => other !== game);
         <div class="grid">
           {others.map((other) => (
             <a href={gamePath(other)}>
-              <Image src={other.shots[0].src} alt="" widths={[260, 520]} sizes="(max-width: 820px) 45vw, 262px" quality={80} />
+              <Image src={other.shots[0].src} alt="" widths={[260, 520]} sizes="(max-width: 820px) 45vw, 208px" quality={80} />
               <strong>{other.name}</strong>
               <span><Players game={other} /></span>
             </a>
@@ -345,8 +345,8 @@ const others = games.filter((other) => other !== game);
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
   }
   .grid a {
     display: flex;

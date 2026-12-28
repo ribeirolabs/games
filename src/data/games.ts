@@ -15,6 +15,11 @@ import palavraOcultaPreview from '../assets/jogos/palavra-oculta/preview.webp';
 import palavraOculta1 from '../assets/jogos/palavra-oculta/1.webp';
 import palavraOculta2 from '../assets/jogos/palavra-oculta/2.webp';
 import palavraOculta3 from '../assets/jogos/palavra-oculta/3.webp';
+import pedritoIcon from '../assets/jogos/pedrito/icone.png';
+import pedritoPreview from '../assets/jogos/pedrito/preview.webp';
+import pedrito1 from '../assets/jogos/pedrito/1.webp';
+import pedrito2 from '../assets/jogos/pedrito/2.webp';
+import pedrito3 from '../assets/jogos/pedrito/3.webp';
 import pontinhosIcon from '../assets/jogos/pontinhos/icone.png';
 import pontinhosPreview from '../assets/jogos/pontinhos/preview.webp';
 import pontinhos1 from '../assets/jogos/pontinhos/1.webp';
@@ -91,10 +96,10 @@ export const games: Game[] = [
     name: 'Pontinhos',
     url: 'https://ribeirolabs.github.io/games-pontinhos/',
     tagline: 'O jogo do caderno, agora com dado.',
-    description: 'Dois jogadores dividem o mesmo tablet. O dado diz quantas linhas você desenha, e quem fecha um quadrado fica com ele. Nunca dá empate.',
+    description: 'Para dois, no mesmo aparelho ou online, cada um no seu. O dado diz quantas linhas você desenha, e quem fecha um quadrado fica com ele. Nunca dá empate.',
     players: '2 jogadores',
-    online: false,
-    screen: 'Tablet',
+    online: true,
+    screen: 'Celular ou tablet',
     language: 'Português',
     steps: [
       { title: 'Desenhe sua inicial', text: 'Ela aparece em cada quadrado que você fechar.' },
@@ -137,6 +142,32 @@ export const games: Game[] = [
     ],
     lettering: { font: "'Frank Ruhl Libre', Georgia, serif", weight: 700, scale: 0.86, caps: true },
     colors: { main: '#1E3A33', ink: '#F5EBD3', soft: '#C9D3C4', button: '#DDBB69', buttonInk: '#1B1A14' },
+  },
+  {
+    slug: 'pedrito',
+    name: 'Pedrito',
+    url: 'https://pedrito.ribeirolabs.games/',
+    tagline: 'Jogo de cartas de memória e blefe zero: vence quem tem menos pontos.',
+    description: 'Decore suas cartas, livre-se dos pontos e chame Pedrito na hora certa. Cada um joga no seu celular: crie uma sala e convide pelo link ou QR code.',
+    players: '2 a 5 jogadores',
+    online: true,
+    screen: 'Celular ou tablet',
+    language: 'Português',
+    steps: [
+      { title: 'Decore suas cartas', text: 'Você vê só duas das suas quatro cartas, e por poucos segundos.' },
+      { title: 'Livre-se dos pontos', text: 'Troque as cartas altas e descarte rápido quando tiver uma igual à da mesa.' },
+      { title: 'Chame Pedrito', text: 'Acha que tem a menor soma? Chame e acabe a rodada. Se errar, leva 10 pontos a mais.' },
+    ],
+    icon: pedritoIcon,
+    preview: pedritoPreview,
+    cover: covers.pedrito,
+    shots: [
+      { src: pedrito1, alt: 'O nome Pedrito em dourado, com cartas voando em volta' },
+      { src: pedrito2, alt: 'Três celulares com a partida: a sua vez, o descarte rápido e as cartas abertas no fim' },
+      { src: pedrito3, alt: 'As cartas especiais: 7, 8, 9 e a dama de espadas, com o que cada uma faz' },
+    ],
+    lettering: { font: "'Rubik Variable', 'Arial Black', sans-serif", weight: 900, scale: 0.92 },
+    colors: { main: '#B0122E', ink: '#FFFFFF', soft: '#FFD3D3', button: '#FFD466', buttonInk: '#3A020B' },
   },
   {
     slug: 'comidinha',
