@@ -36,10 +36,8 @@ const others = gamesIn(game.lang).filter((other) => other.slug !== game.slug);
       <div class="band"></div>
       <header>
         <a class="brand" href={homePath}><Brand /></a>
-        <div class="links">
-          <a class="back" href={homePath} aria-label={t.allGames}>←&nbsp;<span class="long">{t.allGames}</span><span class="short">{t.allGamesShort}</span></a>
-          <LangSwitch lang={game.lang} page={page} compact />
-        </div>
+        <a class="back" href={homePath} aria-label={t.allGames}>←<span>&nbsp;{t.allGames}</span></a>
+        <LangSwitch lang={game.lang} page={page} compact />
       </header>
       <div class="stage" id="stage">
         {game.shots.map((shot, i) => (
@@ -170,12 +168,7 @@ const others = gamesIn(game.lang).filter((other) => other.slug !== game.slug);
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 24px;
-  }
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 0 20px;
   }
   .brand,
   .back {
@@ -188,11 +181,9 @@ const others = gamesIn(game.lang).filter((other) => other.slug !== game.slug);
     font-weight: 700;
   }
   .back {
+    margin-left: auto;
     font-size: 16px;
     font-weight: 600;
-  }
-  .back .short {
-    display: none;
   }
   .back:hover {
     text-decoration: underline;
@@ -429,23 +420,30 @@ const others = gamesIn(game.lang).filter((other) => other.slug !== game.slug);
       gap: 28px 16px;
     }
   }
-  @media (max-width: 560px) {
+  /* Only the arrow, before the logo. */
+  @media (max-width: 600px) {
     header {
       flex-wrap: nowrap;
       gap: 8px;
     }
-    .links {
-      gap: 8px;
+    .back {
+      order: -1;
+      margin: 0 -4px 0 -10px;
+      padding: 0 10px;
+      font-size: 20px;
     }
-    .back .long {
+    .back span {
       display: none;
     }
-    .back .short {
-      display: inline;
+    .brand {
+      margin-right: auto;
     }
   }
   /* No room for it. The logo goes to the same place. */
   @media (max-width: 359px) {
+    header {
+      gap: 4px;
+    }
     .back {
       display: none;
     }

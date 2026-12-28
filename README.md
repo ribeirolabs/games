@@ -22,7 +22,7 @@ Everything about a game (texts in both languages, colors, typeface, images, addr
 
 ## Languages
 
-Every page exists in both languages, and the button at the top opens the same page in the other one. The address decides the language: nothing is detected or remembered. The texts of the games are in `src/data/games.ts` and the rest in `src/data/i18n.ts`. The build fails if one of them is missing in a language.
+Every page exists in both languages, and the menu at the top opens the same page in the other one. The address decides the language: nothing is detected or remembered. The texts of the games are in `src/data/games.ts` and the rest in `src/data/i18n.ts`. The build fails if one of them is missing in a language.
 
 ## Link previews
 

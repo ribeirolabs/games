@@ -1,53 +1,124 @@
 ---
-import { otherLang, pagePath, ui, type Lang } from '../data/i18n';
+import { langs, pagePath, ui, type Lang } from '../data/i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
-  /** The page to open in the other language, as in `pagePath`. */
+  /** The current page, as in `pagePath`. */
   page?: string;
   /** Shows only "EN" or "PT" on phones, where the line is shared with other links. */
   compact?: boolean;
 }
 const { lang, page, compact = false } = Astro.props;
-const other = otherLang(lang);
-const { code, name, short } = ui[other];
+const t = ui[lang];
 ---
 
-<a class:list={{ compact }} href={pagePath(other, page)} hreflang={code} lang={code} aria-label={name}>
-  <span class="name">{name}</span>
-  <span class="short">{short}</span>
-</a>
+<details class:list={['lang', { compact }]}>
+  <summary aria-label={`${t.language}: ${t.name}`}>
+    <Icon name="globe" size={20} />
+    <span class="name">{t.name}</span>
+    <span class="short">{t.short}</span>
+    <Icon name="chevron" size={16} />
+  </summary>
+  <ul role="list">
+    {langs.map((option) => (
+      <li>
+        <a href={pagePath(option, page)} hreflang={ui[option].code} lang={ui[option].code} aria-current={option === lang ? 'true' : undefined}>
+          {ui[option].name}
+          {option === lang && <Icon name="check" size={18} />}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  // The menu opens and closes without this. It only adds closing by clicking outside or pressing Esc.
+  const menu = document.querySelector<HTMLDetailsElement>('.lang')!;
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>
 
 <style>
-  a {
+  .lang {
     position: relative;
+    z-index: 10;
     flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 0 16px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.12);
     font-size: 16px;
     font-weight: 600;
+  }
+  summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
     transition: background-color 0.15s;
   }
-  a:hover {
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  .lang[open] summary {
     background: rgb(255 255 255 / 0.2);
   }
   /* A taller area for fingers than the pill shows. */
-  a::after {
+  summary::after {
     content: '';
     position: absolute;
-    inset: -4px;
+    inset: -3px 0;
+  }
+  summary > :global(svg:last-child) {
+    transition: rotate 0.15s;
+  }
+  .lang[open] summary > :global(svg:last-child) {
+    rotate: 180deg;
   }
   .short {
     display: none;
   }
-  @media (max-width: 560px) {
-    .compact {
-      padding: 0 10px;
+  ul {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 176px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #1a1c20;
+    color: var(--text);
+    box-shadow: 0 14px 32px rgb(0 0 0 / 0.5);
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+  }
+  a:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  @media (max-width: 600px) {
+    .compact summary {
+      gap: 5px;
+      padding: 0 9px;
     }
     .compact .name {
       display: none;
@@ -56,7 +127,11 @@ const { code, name, short } = ui[other];
       display: inline;
     }
   }
-  @media (max-width: 359px) {
+  @media (max-width: 389px) {
+    summary {
+      gap: 4px;
+      padding: 0 8px;
+    }
     .name {
       display: none;
     }

@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'play' | 'details' | 'online';
+  name: 'play' | 'details' | 'online' | 'globe' | 'chevron' | 'check';
   size?: number;
 }
 const { name, size = 24 } = Astro.props;
@@ -18,6 +18,15 @@ const { name, size = 24 } = Astro.props;
       <path fill="currentColor" d="M4.5 6a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM8 11.5c1.05 0 2.03.24 2.9.7a7.26 7.26 0 0 0-.76 7.3H2.25a.75.75 0 0 1-.75-.75C1.5 14.3 4.2 11.5 8 11.5Z" />
       <path stroke="currentColor" stroke-width="1.3" d="M11.5 16.5a5.25 5.25 0 1 0 10.5 0 5.25 5.25 0 1 0-10.5 0ZM11.5 16.5H22M14.5 16.5a2.25 5.25 0 1 0 4.5 0 2.25 5.25 0 1 0-4.5 0Z" />
     </Fragment>
+  )}
+  {name === 'globe' && (
+    <path stroke="currentColor" stroke-width="1.8" d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0ZM3 12h18M8 12a4 9 0 1 0 8 0 4 9 0 1 0-8 0Z" />
+  )}
+  {name === 'chevron' && (
+    <path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 9 7 7 7-7" />
+  )}
+  {name === 'check' && (
+    <path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5" />
   )}
 </svg>
 
