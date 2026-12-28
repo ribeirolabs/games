@@ -23,7 +23,7 @@ const others = games.filter((other) => other !== game);
   description={game.tagline}
   preview={game.preview}
   previewAlt={`${game.name}: ${game.tagline}`}
-  themeColor={game.colors.main}
+  themeColor={game.colors.band ?? game.colors.main}
 >
   <div style={gameStyle(game)}>
     <div class="top inner">
@@ -141,8 +141,8 @@ const others = games.filter((other) => other !== game);
   .band {
     grid-area: 1 / 1 / 3 / -1;
     margin: -24px 0 48px;
-    background: var(--main);
-    box-shadow: 0 0 0 100vmax var(--main);
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
     clip-path: inset(0 -100vmax);
   }
   header,

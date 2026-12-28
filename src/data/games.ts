@@ -59,8 +59,8 @@ export interface Game {
   shots: [Shot, Shot, Shot];
   /** The game's own typeface. `scale` evens out fonts that look bigger or smaller. */
   lettering: { font: string; weight: number; scale: number; caps?: boolean };
-  /** The home page mixes `main` half and half with the page background. */
-  colors: { main: string; ink: string; soft: string; button: string; buttonInk: string };
+  /** The home page mixes `main` half and half with the page background. `band` replaces it on the detail page, for a `main` too vivid to fill it. */
+  colors: { main: string; band?: string; ink: string; soft: string; button: string; buttonInk: string };
 }
 
 /** In the order shown on the home page. */
@@ -167,7 +167,7 @@ export const games: Game[] = [
       { src: pedrito3, alt: 'As cartas especiais: 7, 8, 9 e a dama de espadas, com o que cada uma faz' },
     ],
     lettering: { font: "'Rubik Variable', 'Arial Black', sans-serif", weight: 900, scale: 0.92 },
-    colors: { main: '#B0122E', ink: '#FFFFFF', soft: '#FFD3D3', button: '#FFD466', buttonInk: '#3A020B' },
+    colors: { main: '#B0122E', band: '#7A1528', ink: '#FFFFFF', soft: '#FFD3D3', button: '#FFD466', buttonInk: '#3A020B' },
   },
   {
     slug: 'comidinha',
@@ -227,6 +227,7 @@ export const games: Game[] = [
 export function gameStyle({ colors, lettering }: Game) {
   return {
     '--main': colors.main,
+    '--band': colors.band ?? colors.main,
     '--ink': colors.ink,
     '--soft': colors.soft,
     '--button': colors.button,
