@@ -19,9 +19,10 @@ import fritas from '../assets/jogos/comidinha/peca-fritas.webp';
 import perguntaOcultaScreen from '../assets/jogos/pergunta-oculta/tela.webp';
 import raposa from '../assets/jogos/pergunta-oculta/peca-raposa.webp';
 import sapo from '../assets/jogos/pergunta-oculta/peca-sapo.webp';
-import jogoDaMemoriaScreen from '../assets/jogos/jogo-da-memoria/tela.webp';
-import raposaCarta from '../assets/jogos/jogo-da-memoria/peca-raposa.webp';
-import leaoCarta from '../assets/jogos/jogo-da-memoria/peca-leao.webp';
+import memoriaScreen from '../assets/jogos/memoria/tela.webp';
+import memoryScreen from '../assets/jogos/memoria/tela-en.webp';
+import raposaCarta from '../assets/jogos/memoria/peca-raposa.webp';
+import leaoCarta from '../assets/jogos/memoria/peca-leao.webp';
 
 export interface Cover {
   screen: ImageMetadata;
@@ -64,8 +65,16 @@ export const covers = {
       { src: nove, x: 1365, y: 850, turn: 11 },
     ],
   },
-  'jogo-da-memoria': {
-    screen: jogoDaMemoriaScreen,
+  memoria: {
+    screen: memoriaScreen,
+    pieces: [
+      { src: leaoCarta, x: 1385, y: 185, turn: 11 },
+      { src: raposaCarta, x: 215, y: 845, turn: -13 },
+      { src: raposaCarta, x: 400, y: 900, turn: 8 },
+    ],
+  },
+  memory: {
+    screen: memoryScreen,
     pieces: [
       { src: leaoCarta, x: 1385, y: 185, turn: 11 },
       { src: raposaCarta, x: 215, y: 845, turn: -13 },

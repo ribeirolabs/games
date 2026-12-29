@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: process.env.SITE_ORIGIN || 'https://ribeirolabs.games',
   base: process.env.BASE_PATH || '/',
+  // Its first address here
+  redirects: { '/jogo-da-memoria': '/memoria/', '/en/jogo-da-memoria': '/en/memoria/' },
 });

@@ -37,12 +37,15 @@ import perguntaOcultaPreviewEn from '../assets/jogos/pergunta-oculta/preview-en.
 import perguntaOculta1 from '../assets/jogos/pergunta-oculta/1.webp';
 import perguntaOculta2 from '../assets/jogos/pergunta-oculta/2.webp';
 import perguntaOculta3 from '../assets/jogos/pergunta-oculta/3.webp';
-import jogoDaMemoriaIcon from '../assets/jogos/jogo-da-memoria/icone.png';
-import jogoDaMemoriaPreview from '../assets/jogos/jogo-da-memoria/preview.webp';
-import jogoDaMemoriaPreviewEn from '../assets/jogos/jogo-da-memoria/preview-en.webp';
-import jogoDaMemoria1 from '../assets/jogos/jogo-da-memoria/1.webp';
-import jogoDaMemoria2 from '../assets/jogos/jogo-da-memoria/2.webp';
-import jogoDaMemoria3 from '../assets/jogos/jogo-da-memoria/3.webp';
+import memoriaIcon from '../assets/jogos/memoria/icone.png';
+import memoriaPreview from '../assets/jogos/memoria/preview.webp';
+import memoryPreview from '../assets/jogos/memoria/preview-en.webp';
+import memoria1 from '../assets/jogos/memoria/1.webp';
+import memoria2 from '../assets/jogos/memoria/2.webp';
+import memoria3 from '../assets/jogos/memoria/3.webp';
+import memory1 from '../assets/jogos/memoria/1-en.webp';
+import memory2 from '../assets/jogos/memoria/2-en.webp';
+import memory3 from '../assets/jogos/memoria/3-en.webp';
 
 /** What changes with the language of the site. */
 interface GameText {
@@ -57,6 +60,10 @@ interface GameText {
   alts: [string, string, string];
   /** Shown when someone shares the game's page. 1200 x 630, drawn by art/previews.mjs. */
   preview: ImageMetadata;
+  /** Only for a game with another name or its own pictures in this language. */
+  name?: string;
+  cover?: Cover;
+  shots?: GameBase['shots'];
 }
 
 interface GameBase {
@@ -79,7 +86,7 @@ interface GameBase {
 }
 
 /** A game with its texts in one language. */
-export type Game = GameBase & GameText & { lang: Lang };
+export type Game = GameText & GameBase & { lang: Lang };
 
 /** In the order shown on the home page. */
 const games: (GameBase & Record<Lang, GameText>)[] = [
@@ -272,13 +279,13 @@ const games: (GameBase & Record<Lang, GameText>)[] = [
     },
   },
   {
-    slug: 'jogo-da-memoria',
-    name: 'Jogo da Memória',
-    url: 'https://igor-ribeiro.github.io/memory-game-rs/',
+    slug: 'memoria',
+    name: 'Memória',
+    url: 'https://memory.ribeirolabs.games/',
     online: true,
-    icon: jogoDaMemoriaIcon,
-    cover: covers['jogo-da-memoria'],
-    shots: [jogoDaMemoria1, jogoDaMemoria2, jogoDaMemoria3],
+    icon: memoriaIcon,
+    cover: covers.memoria,
+    shots: [memoria1, memoria2, memoria3],
     lettering: { font: "'Inter', 'Arial Black', sans-serif", weight: 900, scale: 0.84 },
     colors: { main: '#128A43', band: '#0F6B35', ink: '#FFFFFF', soft: '#D3F8E0', button: '#FACC15', buttonInk: '#111111' },
     pt: {
@@ -297,9 +304,12 @@ const games: (GameBase & Record<Lang, GameText>)[] = [
         'Partida com três jogadores e seis pares achados',
         'Três celulares: a escolha do tema, a partida e o resultado',
       ],
-      preview: jogoDaMemoriaPreview,
+      preview: memoriaPreview,
     },
     en: {
+      name: 'Memory',
+      cover: covers.memory,
+      shots: [memory1, memory2, memory3],
       tagline: 'Find the pairs before everyone else.',
       description: 'Turn two cards at a time and remember where each one is. Play alone, passing the device around or online with up to three friends, for points or against the clock.',
       players: '1 to 4 players',
@@ -315,7 +325,7 @@ const games: (GameBase & Record<Lang, GameText>)[] = [
         'A game with three players and six pairs found',
         'Three phones: choosing a theme, the game and the result',
       ],
-      preview: jogoDaMemoriaPreviewEn,
+      preview: memoryPreview,
     },
   },
   {
