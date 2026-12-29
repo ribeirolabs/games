@@ -37,9 +37,11 @@ const homeStyle = `
   .cover:nth-of-type(1) { left: 400px; top: 352px; z-index: 2; --side: 0; }
   .cover:nth-of-type(2) { left: 5px; top: 348px; z-index: 2; --side: 1; }
   .cover:nth-of-type(3) { left: 795px; top: 348px; z-index: 2; --side: -1; }
-  .cover:nth-of-type(4) { left: 400px; top: 172px; z-index: 1; --side: 0; }
-  .cover:nth-of-type(5) { left: 5px; top: 168px; z-index: 1; --side: 1; }
-  .cover:nth-of-type(6) { left: 795px; top: 168px; z-index: 1; --side: -1; }
+  .cover:nth-of-type(n + 4) { width: 330px; z-index: 1; }
+  .cover:nth-of-type(4) { left: 290px; top: 176px; --side: 1; }
+  .cover:nth-of-type(5) { left: 580px; top: 176px; --side: -1; }
+  .cover:nth-of-type(6) { left: 0; top: 172px; --side: 1; }
+  .cover:nth-of-type(7) { left: 870px; top: 172px; --side: -1; }
 `;
 
 const server = await dev({ root, base: '/', logLevel: 'error' });

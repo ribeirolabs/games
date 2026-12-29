@@ -37,6 +37,12 @@ import perguntaOcultaPreviewEn from '../assets/jogos/pergunta-oculta/preview-en.
 import perguntaOculta1 from '../assets/jogos/pergunta-oculta/1.webp';
 import perguntaOculta2 from '../assets/jogos/pergunta-oculta/2.webp';
 import perguntaOculta3 from '../assets/jogos/pergunta-oculta/3.webp';
+import jogoDaMemoriaIcon from '../assets/jogos/jogo-da-memoria/icone.png';
+import jogoDaMemoriaPreview from '../assets/jogos/jogo-da-memoria/preview.webp';
+import jogoDaMemoriaPreviewEn from '../assets/jogos/jogo-da-memoria/preview-en.webp';
+import jogoDaMemoria1 from '../assets/jogos/jogo-da-memoria/1.webp';
+import jogoDaMemoria2 from '../assets/jogos/jogo-da-memoria/2.webp';
+import jogoDaMemoria3 from '../assets/jogos/jogo-da-memoria/3.webp';
 
 /** What changes with the language of the site. */
 interface GameText {
@@ -263,6 +269,53 @@ const games: (GameBase & Record<Lang, GameText>)[] = [
         'The special cards: 7, 8, 9 and the queen of spades, with what each one does',
       ],
       preview: pedritoPreviewEn,
+    },
+  },
+  {
+    slug: 'jogo-da-memoria',
+    name: 'Jogo da Memória',
+    url: 'https://igor-ribeiro.github.io/memory-game-rs/',
+    online: true,
+    icon: jogoDaMemoriaIcon,
+    cover: covers['jogo-da-memoria'],
+    shots: [jogoDaMemoria1, jogoDaMemoria2, jogoDaMemoria3],
+    lettering: { font: "'Inter', 'Arial Black', sans-serif", weight: 900, scale: 0.84 },
+    colors: { main: '#128A43', band: '#0F6B35', ink: '#FFFFFF', soft: '#D3F8E0', button: '#FACC15', buttonInk: '#111111' },
+    pt: {
+      tagline: 'Ache os pares antes de todo mundo.',
+      description: 'Vire duas cartas por vez e lembre onde cada uma está. Jogue sozinho, passando o aparelho ou online com até três amigos, por pontos ou contra o relógio.',
+      players: '1 a 4 jogadores',
+      screen: 'Celular, tablet ou computador',
+      language: 'Português e inglês',
+      steps: [
+        { title: 'Escolha o tema', text: 'Ele decide as figuras e quantos pares há na mesa.' },
+        { title: 'Vire duas cartas', text: 'Se forem iguais, o par é seu e você joga de novo.' },
+        { title: 'Guarde na memória', text: 'Se forem diferentes, elas viram de volta e a vez passa.' },
+      ],
+      alts: [
+        'O nome do jogo com cartas de bichos em volta',
+        'Partida com três jogadores e seis pares achados',
+        'Três celulares: a escolha do tema, a partida e o resultado',
+      ],
+      preview: jogoDaMemoriaPreview,
+    },
+    en: {
+      tagline: 'Find the pairs before everyone else.',
+      description: 'Turn two cards at a time and remember where each one is. Play alone, passing the device around or online with up to three friends, for points or against the clock.',
+      players: '1 to 4 players',
+      screen: 'Phone, tablet or computer',
+      language: 'Portuguese and English',
+      steps: [
+        { title: 'Pick a theme', text: 'It decides the pictures and how many pairs are on the table.' },
+        { title: 'Turn two cards', text: 'If they match, the pair is yours and you go again.' },
+        { title: 'Remember them', text: 'If they don’t, they turn back and the turn passes.' },
+      ],
+      alts: [
+        'The game’s name with animal cards around it',
+        'A game with three players and six pairs found',
+        'Three phones: choosing a theme, the game and the result',
+      ],
+      preview: jogoDaMemoriaPreviewEn,
     },
   },
   {
